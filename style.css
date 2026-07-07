@@ -1,0 +1,98 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Arimo", sans-serif;
+}
+
+body {
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: lightsalmon;
+  background: linear-gradient(-90deg, lightsalmon, 20%, lightblue);
+}
+
+h1 {
+  filter: drop-shadow(0 0 10px black);
+  margin-bottom: 40px;
+}
+
+.add-task {
+  padding: 20px;
+  width: 100%;
+  max-width: 600px;
+  background: lightblue;
+  border-radius: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  filter: drop-shadow(0 0 10px rgba(0, 0, 0, 0.3));
+
+  #task {
+    width: 80%;
+    padding: 10px 20px;
+    font-size: 20px;
+    border-radius: 15px;
+    outline: none;
+    border: 2px solid rgb(0, 191, 255);
+  }
+
+  #add {
+    background: rgb(131, 205, 230);
+    font-weight: 700;
+    padding: 10px 20px;
+    border-radius: 15px;
+    border: 1px solid rgb(255, 255, 255);
+    cursor: pointer;
+    transition: 0.5s;
+
+    &:hover {
+      scale: 1.02;
+      filter: drop-shadow(0 0 10px rgba(0, 0, 0, 0.753));
+    }
+  }
+}
+
+.tasks {
+  padding: 20px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 90%;
+  max-width: 600px;
+
+  .task {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: wheat;
+    padding: 15px;
+    border-radius: 20px;
+
+    h2 {
+      background-color: whitesmoke;
+      padding: 5px 10px;
+      border-radius: 0px 10px 10px 0px;
+      width: 100%;
+    }
+
+    .delet-task {
+      background: #be591e;
+      border-radius: 15px 0 0px 15px;
+      padding: 9px 15px;
+      border: 1px solid rgb(102, 0, 0);
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 500;
+      transition: 0.5s;
+
+      &:hover {
+        scale: 1.02;
+        filter: drop-shadow(0 0 10px #00000088);
+      }
+    }
+  }
+}
