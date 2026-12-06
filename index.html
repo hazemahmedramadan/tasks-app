@@ -1,24 +1,62 @@
 <!doctype html>
-<html lang="en" dir="rtl">
+<html lang="ar" dir="rtl">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400..700;1,400..700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./style.css" />
-    <title>مهام | آب</title>
+    <title>مهام | إدارة المهام اليومية</title>
   </head>
   <body>
-    <h1>مــهـــام | آب</h1>
-    <div class="add-task">
-      <input type="text" id="task" placeholder="اكتب اسم المهمة هنا..." />
-      <button type="submit" id="add">إضافة مهمة</button>
-    </div>
-    <div class="tasks"></div>
+    <main class="app">
+      <header class="app-header">
+        <h1>مــهـــام</h1>
+        <p class="subtitle">نظّم يومك وأنجز مهامك بسهولة</p>
+      </header>
+
+      <form class="add-task" id="task-form" novalidate>
+        <div class="input-group">
+          <input
+            type="text"
+            id="task"
+            placeholder="اكتب اسم المهمة هنا..."
+            autocomplete="off"
+          />
+          <button type="submit" id="add">إضافة مهمة</button>
+        </div>
+        <p class="error-msg" id="error-msg" role="alert" aria-live="polite"></p>
+      </form>
+
+      <section class="tasks-toolbar" id="tasks-toolbar" hidden>
+        <div class="filters" role="tablist" aria-label="تصفية المهام">
+          <button type="button" class="filter-btn active" data-filter="all">
+            الكل <span class="badge" id="count-all">0</span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="active">
+            قيد التنفيذ <span class="badge" id="count-active">0</span>
+          </button>
+          <button type="button" class="filter-btn" data-filter="completed">
+            المكتملة <span class="badge" id="count-completed">0</span>
+          </button>
+        </div>
+        <button type="button" class="clear-completed" id="clear-completed" hidden>
+          مسح المكتملة
+        </button>
+      </section>
+
+      <ul class="tasks" id="tasks-list"></ul>
+
+      <div class="empty-state" id="empty-state">
+        <span class="empty-icon" aria-hidden="true">📝</span>
+        <p id="empty-text">لا توجد مهام حالياً. أضف مهمتك الأولى!</p>
+      </div>
+    </main>
+
     <script src="./main.js"></script>
   </body>
 </html>
