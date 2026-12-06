@@ -18,6 +18,21 @@
   --radius-sm: 10px;
 }
 
+:root[data-theme="dark"] {
+  --bg-gradient: linear-gradient(135deg, #0b1120 0%, #1e293b 50%, #0f172a 100%);
+  --surface: rgba(30, 41, 59, 0.92);
+  --surface-solid: #1e293b;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --border: #334155;
+  --primary: #3b82f6;
+  --primary-hover: #2563eb;
+  --primary-soft: rgba(59, 130, 246, 0.2);
+  --danger-soft: rgba(239, 68, 68, 0.18);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -47,8 +62,32 @@ body {
 }
 
 .app-header {
+  position: relative;
   text-align: center;
   margin-bottom: 24px;
+}
+
+.theme-toggle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface-solid);
+  color: var(--text-main);
+  font-size: 1.2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.15s, border-color 0.2s, background-color 0.2s;
+}
+
+.theme-toggle:hover {
+  transform: translateY(-1px);
+  border-color: var(--primary);
 }
 
 .app-header h1 {
@@ -373,7 +412,35 @@ body {
   font-weight: 600;
 }
 
-/* Responsive */
+:root[data-theme="dark"] .app {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+:root[data-theme="dark"] .task.completed {
+  background: rgba(15, 23, 42, 0.55);
+}
+
+:root[data-theme="dark"] .filter-btn:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+:root[data-theme="dark"] .edit-task {
+  background: #334155;
+  color: #e2e8f0;
+}
+
+:root[data-theme="dark"] .edit-task:hover {
+  background: #475569;
+}
+
+:root[data-theme="dark"] .task-check {
+  background: #0f172a;
+  border-color: #475569;
+}
+
+:root[data-theme="dark"] .task-edit-input {
+  background: #0f172a;
+}
 @media (max-width: 520px) {
   body {
     padding: 20px 12px;

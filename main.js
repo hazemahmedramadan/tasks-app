@@ -1,4 +1,8 @@
 const STORAGE_KEY = "tasks";
+const THEME_KEY = "theme";
+
+const themeToggleBtn = document.querySelector("#theme-toggle");
+const systemThemeQuery = window.matchMedia("(prefers-color-scheme: dark)");
 
 const taskForm = document.querySelector("#task-form");
 const taskInput = document.querySelector("#task");
@@ -249,4 +253,33 @@ clearCompletedBtn.addEventListener("click", () => {
 });
 
 // Initial render
+function getSystemTheme() {
+  return systemThemeQuery.matches ? "dark" : "light";
+}
+
+function applyTheme(theme) {
+  document.documentElement.setAttribute("data-theme", theme);
+  const isDark = theme === "dark";
+  themeToggleBtn.textContent = isDark ? "☀️" : "🌙";
+  themeToggleBtn.setAttribute(
+    "aria-label",
+    isDark ? "التبديل إلى الوضع الفاتح" : "التبديل إلى الوضع الداكن"
+  );
+}
+
+applyTheme(window.localStorage.getItem(THEME_KEY) || getSystemTheme());
+
+themeToggleBtn.addEventListener("click", () => {
+  const current = document.documentElement.getAttribute("data-theme");
+  const next = current === "dark" ? "light" : "dark";
+  window.localStorage.setItem(THEME_KEY, next);
+  applyTheme(next);
+});
+
+systemThemeQuery.addEventListener("change", (e) => {
+  if (!window.localStorage.getItem(THEME_KEY)) {
+    applyTheme(e.matches ? "dark" : "light");
+  }
+});
+
 renderTasks();
